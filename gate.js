@@ -13,7 +13,7 @@ function digest(t){
 try{if(localStorage.getItem(KEY)===HASH){ready();return;}}catch(e){}
 function build(){
 var ov=document.createElement('div');ov.id='gateOv';
-ov.innerHTML='<style>#gateOv{position:fixed;inset:0;background:#f4f8f7;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}'+
+ov.innerHTML='<style>#gateOv{position:fixed;inset:0;visibility:visible;background:#f4f8f7;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}'+
 '#gateOv .box{width:92%;max-width:420px;background:#fff;border:2px solid #0d7a6d;border-radius:16px;padding:28px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.12)}'+
 '#gateOv h1{font-size:26px;color:#0d5c53;margin:0 0 8px}'+
 '#gateOv p{font-size:17px;color:#333;margin:0 0 18px;line-height:1.5}'+
