@@ -142,7 +142,7 @@ details.adv summary{font-weight:800;color:var(--teal);font-size:17px;padding:6px
 <body>
 <div class="wrap">
  <div class="top"><div><h1>財務健檢儀表板</h1><small>新版 v2 · 一步一步填，結果一張圖看懂</small></div><span class="badge" id="demoBadge">範例資料</span></div>
- <div class="tabs noprint"><button class="tab on" id="tabFill" onclick="show('fill')">① 填資料</button><button class="tab" id="tabRes" onclick="show('res')">② 看結果</button></div>
+ <div class="tabs noprint"><button class="tab on" id="tabFill" onclick="show('fill')">① 填資料</button><button class="tab" id="tabRes" onclick="show('res')">② 看結果</button><button class="tab" id="tabMacro" onclick="show('macro')">③ 總經</button></div>
 
  <div id="fill"></div>
  <div id="res" style="display:none">
@@ -153,6 +153,7 @@ details.adv summary{font-weight:800;color:var(--teal);font-size:17px;padding:6px
   </div>
   <div id="report"></div>
  </div>
+ <div id="macro" style="display:none"></div>
 </div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -273,7 +274,7 @@ function drawFill(){
 function go(d){step=clamp(step+d,0,STEPS.length-1);drawFill()}
 function clearAll(){if(!confirm('確定清空所有欄位？（資料只存在這台裝置）'))return;D={};ALL.forEach(function(x){D[x.id]=x.type==='text'?'':(x.type==='chip'?0:0)});['age','ret','life'].forEach(function(k){D[k]=byId(k).def});['cpi','ror1','ror2','iy'].forEach(function(k){D[k]=''});demo=false;document.getElementById('demoBadge').style.display='none';save();step=0;drawFill();toast('已清空')}
 function resetDemo(){D=defaults();demo=true;document.getElementById('demoBadge').style.display='';save();step=0;drawFill();toast('已回到範例資料')}
-function show(w){document.getElementById('fill').style.display=w==='fill'?'block':'none';document.getElementById('res').style.display=w==='res'?'block':'none';document.getElementById('tabFill').className='tab'+(w==='fill'?' on':'');document.getElementById('tabRes').className='tab'+(w==='res'?' on':'');if(w==='res')drawReport();else drawFill();window.scrollTo(0,0)}
+function show(w){document.getElementById('fill').style.display=w==='fill'?'block':'none';document.getElementById('res').style.display=w==='res'?'block':'none';var _mc=document.getElementById('macro');if(_mc)_mc.style.display=w==='macro'?'block':'none';document.getElementById('tabFill').className='tab'+(w==='fill'?' on':'');document.getElementById('tabRes').className='tab'+(w==='res'?' on':'');var _tm=document.getElementById('tabMacro');if(_tm)_tm.className='tab'+(w==='macro'?' on':'');if(w==='res')drawReport();else if(w==='macro'){if(window.drawMacro)drawMacro();else if(_mc&&!(+(_mc.dataset.tr||0)>30)){_mc.dataset.tr=(+(_mc.dataset.tr||0))+1;setTimeout(function(){show('macro')},200)}}else drawFill();window.scrollTo(0,0)}
 
 /* ===== 計算 ===== */
 function iyEff(ret){var y=has('iy')?num('iy'):Math.max(ret-num('age'),0);return Math.min(y,Math.max(ret-num('age'),0))}
@@ -695,5 +696,6 @@ function saveImg(){var el=document.getElementById('report');toast('產生圖片�
 
 load();if(location.hash==='#res')setTimeout(function(){show('res')},0);if(!demo)document.getElementById('demoBadge').style.display='none';drawFill();
 </script>
+<script src="macro.js?v=1"></script>
 </body>
- </html>
+                                                                                                                                                                         </html>
