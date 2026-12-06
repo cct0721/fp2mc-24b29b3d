@@ -288,7 +288,7 @@ function sim(o){var age=num('age'),ret=o.ret,life=Math.max(num('life'),ret+1),cp
  for(var a=age;a<=life;a++){if(a===ret){invP+=penL();bal=cashP+invP}series.push({a:a,v:bal});if(a===ret)balRet=bal;
   if(a<ret){cashP=cashP*(1+cr);invP=invP*(1+r1)+((a-age)<iyEff(ret)?contrib:0);bal=cashP+invP}else{bal=bal*(1+r2)-(spend*Math.pow(1+cpi,a-age)-penY);if(bal<=0&&depl===null&&a<life){depl=a+1}if(depl!==null)bal=0}}
  if(balRet===null)balRet=bal;var need=0;for(var a2=ret;a2<life;a2++)need+=(spend*Math.pow(1+cpi,a2-age)-penY)/Math.pow(1+r2,a2-ret+1);
- return {series:series,depl:depl,balRet:balRet,need:need,ach:need>0?balRet/need:1}}
+ need=Math.max(need,0);return {series:series,depl:depl,balRet:balRet,need:need,ach:need>0?balRet/need:1}}
 function calc(){
  var R={};var age=num('age'),ret=Math.max(num('ret'),age),life=Math.max(num('life'),ret+1);
  var inc=num('inc'),exp=num('exp'),pay=num('pay');
@@ -706,4 +706,4 @@ load();if(location.hash==='#res')setTimeout(function(){show('res')},0);if(!demo)
 <script src="fan.js?v=1"></script>
 <script src="toc.js?v=2"></script>
 </body>
-   </html>
+  </html>
